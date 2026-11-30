@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 import HeaderImg from "~/assets/images/header.jpg";
 import HeroCountdown from "~/components/hero-countdown";
+import HeroVideo from "~/components/hero-video";
 import Logo from "~/components/logo";
 import { Button } from "~/components/ui/button";
 import type { HeroQueryResult } from "~/lib/sanity.types";
@@ -85,6 +86,11 @@ const HeroSection = ({ hero, imgSrc, imgSrcset, eventDate, cancellation }: Props
           src={imgSrc ?? resolveAssetSrc(HeaderImg)}
           srcSet={imgSrcset}
           width={headerImgMeta.width}
+        />
+        {/* Loads late and only on larger screens; see hero-video.tsx */}
+        <HeroVideo
+          className="absolute inset-0 hidden size-full object-cover object-[55%_30%] md:block"
+          src="/video/hero.mp4"
         />
         {/* Shaded at the top for the header, clear through the middle, then
             fading to solid pine-dark where the content starts */}
