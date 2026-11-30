@@ -1,11 +1,27 @@
 import PodiumBadge from "~/components/podium-badge";
 import SanityImage from "~/components/sanity-image";
+import placeholderImg from "~/assets/images/winner-placeholder.svg";
+import { resolveAssetSrc } from "~/lib/assets";
 
 interface PodiumCardProps {
-  image: unknown;
+  /** The raft photo from Sanity. Winners without one show a generic
+      illustration instead, so the podium never has a hole in it. */
+  image?: unknown;
   podium: 1 | 2 | 3;
   title: string;
 }
+
+const placeholderSrc = resolveAssetSrc(placeholderImg);
+
+const imageStyle = {
+  height: "100%",
+  width: "100%",
+  aspectRatio: "1 / 1",
+  objectFit: "cover",
+  borderRadius: 2,
+  maxHeight: "100%",
+  maxWidth: "100%"
+} as const;
 
 /* Paper carries its own ink, whatever ground the podium is standing on. */
 const PodiumCard = ({ image, podium, title }: PodiumCardProps) => (
@@ -25,21 +41,24 @@ const PodiumCard = ({ image, podium, title }: PodiumCardProps) => (
       <PodiumBadge className="h-[inherit] w-1/4" podium={podium} />
     </div>
     <div className="flex w-full flex-col gap-2">
-      <SanityImage
-        alt={title}
-        height={800}
-        image={image}
-        width={800}
-        style={{
-          height: "100%",
-          width: "100%",
-          aspectRatio: "1 / 1",
-          objectFit: "cover",
-          borderRadius: 2,
-          maxHeight: "100%",
-          maxWidth: "100%"
-        }}
-      />
+      {image ? (
+        <SanityImage
+          alt={title}
+          height={800}
+          image={image}
+          width={800}
+          style={imageStyle}
+        />
+      ) : (
+        <img
+          alt=""
+          height={800}
+          loading="lazy"
+          src={placeholderSrc}
+          style={imageStyle}
+          width={800}
+        />
+      )}
       <h3 className="font-display uppercase text-xl md:text-2xl text-center">
         {title}
       </h3>

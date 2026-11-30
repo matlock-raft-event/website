@@ -40,21 +40,21 @@ const PodiumGrid = ({ winners, tiltSeed = 0 }: Props) => {
       {/* DOM order is 1·2·3 (mobile + screen-reader order); CSS `order` lifts
           2nd to the left and 1st to the centre on sm+ for the podium look. */}
       <div className="w-full col-span-10 sm:col-span-4 order-1 sm:order-2">
-        {firstPlace?.img && (
+        {firstPlace && (
           <div style={tilt(1)}>
             <PodiumCard image={firstPlace.img} podium={1} title={firstPlace.name ?? ""} />
           </div>
         )}
       </div>
       <div className="w-full col-span-6 sm:col-span-4 order-2 sm:order-1 mt-0 sm:mt-16">
-        {secondPlace?.img && (
+        {secondPlace && (
           <div style={tilt(2)}>
             <PodiumCard image={secondPlace.img} podium={2} title={secondPlace.name ?? ""} />
           </div>
         )}
       </div>
       <div className="w-full col-span-6 sm:col-span-4 order-3 mt-0 sm:mt-32">
-        {thirdPlace?.img && (
+        {thirdPlace && (
           <div style={tilt(3)}>
             <PodiumCard image={thirdPlace.img} podium={3} title={thirdPlace.name ?? ""} />
           </div>
