@@ -45,7 +45,9 @@ const UpdateCard = ({ title, description, date, href, image, tilt = 0, titleLeve
       href={href}
       style={tilt ? { transform: `rotate(${tilt}deg)` } : undefined}
     >
-      <div className="relative aspect-[3/2] overflow-hidden bg-cream">
+      {/* Matches the 1880x1576 Facebook post graphics that the updates use, so
+          they show uncropped. Photos in other shapes are cropped to fit. */}
+      <div className="relative aspect-[1880/1576] overflow-hidden bg-cream">
         {
           image
             ? (
