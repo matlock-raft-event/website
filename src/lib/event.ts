@@ -39,7 +39,7 @@ export const cancellationUpdateLink = (event: EventQueryResult) => {
    deadline for rafts to be ready for inspection. */
 export const eventFacts = (event: EventQueryResult) => ({
   meetingPoint: event?.meetingPoint || "Cawdor Quarry (near Sainsbury’s) in Matlock",
-  arrivalTime: event?.arrivalTime || "9:00am",
+  arrivalTime: event?.arrivalTime || "9:30am",
   inspectionTime: event?.inspectionTime || "10:30am",
   entryFee: event?.entryFee || "£15 each"
 });

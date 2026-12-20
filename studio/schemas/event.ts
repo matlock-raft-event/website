@@ -16,13 +16,13 @@ export default {
             name: "meetingPoint",
             type: "string",
             title: "Meeting point",
-            description: "Where rafters gather to register, e.g. \"Cawdor Quarry (near Sainsbury's) in Matlock\". It's used mid-sentence (\"Arrive at … at around 9:00am\"), so write it to read that way."
+            description: "Where rafters gather to register, e.g. \"Cawdor Quarry (near Sainsbury's) in Matlock\". It's used mid-sentence (\"Arrive at … at around 9:30am\"), so write it to read that way."
         },
         {
             name: "arrivalTime",
             type: "string",
             title: "Rafter arrival time",
-            description: "When crews should arrive to register, written like \"9:00am\". The Take Part page adds \"around\" in front, and it heads The Race page's timings."
+            description: "When crews should arrive to register, written like \"9:30am\". The Take Part page adds \"around\" in front, and it heads The Race page's timings."
         },
         {
             name: "inspectionTime",
