@@ -52,8 +52,8 @@ const Content = ({ donationUrl: url, year }: Props) => {
                 ? (
                   <>
                     <p className={paragraph}>
-                      Can&apos;t make it this year, or can&apos;t wait until Boxing Day to support the
-                      RNLI? You can give now through our {fundraiser}
+                      Can&apos;t make it on the day, or missed our bucket collectors? You can still
+                      support the RNLI through our {fundraiser}
                       {platform ? ` on ${platform}` : ""}. Thank you all for your support.
                     </p>
                     <Button href={url} rel="noreferrer" size="lg" target="_blank">
